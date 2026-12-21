@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Calculator</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #e3edff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.calculator {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #aaa;
+    width: 280px;
+}
+
+h2 {
+    text-align: center;
+    color: #2563eb;
+}
+
+#display {
+    width: 100%;
+    box-sizing: border-box;
+    height: 55px;
+    font-size: 25px;
+    text-align: right;
+    margin-bottom: 15px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+button {
+    height: 55px;
+    font-size: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #dbeafe;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #93c5fd;
+}
+
+.operator {
+    background: #60a5fa;
+    color: white;
+}
+
+.clear {
+    background: #ef4444;
+    color: white;
+}
+
+.equal {
+    background: #16a34a;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+<h2>Calculator</h2>
+
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+<button onclick="clearDisplay()" class="clear">C</button>
+<button onclick="append('/') " class="operator">÷</button>
+<button onclick="append('*')" class="operator">×</button>
+<button onclick="append('-')" class="operator">−</button>
+
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button onclick="append('+')" class="operator">+</button>
+
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button onclick="calculate()" class="equal">=</button>
+
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button onclick="append('0')">0</button>
+
+<button onclick="append('.')">.</button>
+<button onclick="backspace()">⌫</button>
+</div>
+</div>
+
+<script>
+const display = document.getElementById("display");
+
+function append(value) {
+    display.value += value;
+}
+
+function clearDisplay() {
+    display.value = "";
+}
+
+function backspace() {
+    display.value = display.value.slice(0, -1);
+}
+
+function calculate() {
+    try {
+        if (!/^[0-9+\-*/.() ]+$/.test(display.value)) {
+            throw new Error("Invalid");
+        }
+
+        const result = Function(
+            '"use strict"; return (' + display.value + ')'
+        )();
+
+        if (!Number.isFinite(result)) {
+            throw new Error("Invalid");
+        }
+
+        display.value = result;
+    } catch {
+        display.value = "Error";
+    }
+}
+</script>
+
+</body>
+</html>
